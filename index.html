@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Nos recettes maison</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nos recettes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#7a2e27">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--title:#7a2e27;--soft:#f3e9df;--bg:#faf6f0;--card:#fff;--ink:#2b2420;--mute:#857a70;--acc:#c0562f;--line:#e9e0d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--title:#e8c77a;--soft:#2f2925;--bg:#1c1917;--card:#292421;--ink:#f3ece4;--mute:#a89d92;--acc:#e07a52;--line:#3a332e;color-scheme:dark}}
+:root[data-theme="dark"]{--title:#e8c77a;--soft:#2f2925;--bg:#1c1917;--card:#292421;--ink:#f3ece4;--mute:#a89d92;--acc:#e07a52;--line:#3a332e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-family:Georgia,serif;font-size:1.8rem;margin:8px 0 12px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:110px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--line);color:var(--ink)}
+.pri{background:var(--acc);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer}
+.card b{font-family:Georgia,serif;font-size:1.1rem}.mute{color:var(--mute);font-size:.9rem}
+.row{display:flex;gap:8px;align-items:center}
+.step{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:12px 0}
+.step button{width:40px;height:40px;padding:0;font-size:1.3rem}
+ul,ol{padding-left:20px}li{margin:4px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+.hero{text-align:center;padding:24px 0 8px}.hero h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(2.5rem,10vw,3.4rem);line-height:1.15;color:var(--title);margin:12px 0 18px;text-shadow:0 1px 0 #0002}
+.hero h2::after{content:"~ ❦ ~";display:block;font-family:"IM Fell English",Georgia,serif;font-size:1.1rem;opacity:.75;margin-top:4px}.hero svg{display:block;margin:0 auto 16px}
+.book{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,#4a1f1c 0 14px,#7a2e27 14px);box-shadow:inset -6px 0 0 #f3e6cc,inset -8px 0 0 #d8c7a5,0 10px 24px #0004;color:#e8c77a;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.book::after{content:"";position:absolute;right:34px;bottom:-16px;width:12px;height:40px;background:#c9a24a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.book .bt{display:block;font-family:"Pinyon Script",cursive;font-size:2rem;line-height:1.2;border:1px solid #e8c77a66;margin:30px 22px 0 30px;padding:22px 6px}
+.book .bs{display:block;margin-top:22px;font-family:"IM Fell English",Georgia,serif;font-style:italic}
+.page{background:radial-gradient(circle at 50% 30%,#fbf4e2,#eddcb8);color:#23263f;border:1px solid #d9c59a;border-radius:6px;padding:24px 20px 32px;margin-top:12px;text-align:center;box-shadow:0 10px 30px #0003;transform-origin:left;position:relative}
+/* ================= TRANSITIONS ================= */
+/* --- le livre (couverture 3D) --- */
+.bookwrap{position:relative;width:170px;height:220px;margin:8px auto 48px;perspective:1100px;-webkit-perspective:1100px}
+.bookwrap .inside{position:absolute;inset:3px 6px 3px 0;border-radius:2px 8px 8px 2px;background:repeating-linear-gradient(0deg,#b89f7455 0 1px,#0000 1px 18px) 30px 34px/calc(100% - 48px) calc(100% - 66px) no-repeat,linear-gradient(90deg,#bfa97c,#f6ecd2 12%,#fbf4e2);box-shadow:0 8px 20px #0003}
+.bookwrap .flip{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1);will-change:transform}
+@media (hover:hover){.bookwrap:not(.opening):hover .flip{transform:rotateY(-15deg)}}
+.bookwrap .endp{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px 4px 4px 12px;background:radial-gradient(circle at 50% 45%,#7a2e27,#4a1f1c);box-shadow:inset 0 0 0 9px #5d2420,inset 0 0 0 10px #e8c77a66,0 10px 24px #0004;display:grid;place-items:center;color:#e8c77a99;font-size:2rem}
+/* ouverture : couverture qui pivote, livre qui se centre, décor qui s'efface */
+.hero>h2,.hero>svg{transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1),filter .5s ease}
+.hero.leaving>h2,.hero.leaving>svg{opacity:0;transform:translateY(-14px) scale(.97);filter:blur(4px)}
+.bookwrap.opening{animation:bookShift .8s cubic-bezier(.5,0,.2,1) forwards}
+.bookwrap.opening .flip{animation:coverOpen .8s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes bookShift{to{transform:translate(85px,-6px) scale(1.04)}}
+@keyframes coverOpen{from{transform:rotateY(0)}to{transform:rotateY(-168deg)}}
+/* l'état « ouvert » figé dans la copie fantôme (pas de saut au moment du relais) */
+.ghost .bookwrap.opening{animation:none;transform:translate(85px,-6px) scale(1.04)}
+.ghost .bookwrap.opening .flip{animation:none;transform:rotateY(-168deg)}
+/* retour couverture : le livre se referme */
+.hero.enter-home>h2,.hero.enter-home>svg,.hero.enter-intro>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*110ms)}
+.enter-home .bookwrap{animation:bookReturn .9s .1s cubic-bezier(.3,.7,.2,1) backwards}
+.enter-home .bookwrap .flip{animation:coverClose .9s .1s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes bookReturn{from{transform:translate(85px,-6px) scale(1.04)}to{transform:none}}
+@keyframes coverClose{from{transform:rotateY(-168deg)}to{transform:rotateY(0)}}
+/* --- copie fantôme de la page qui part --- */
+.ghost{position:fixed;margin:0!important;z-index:30;pointer-events:none;overflow:hidden;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.g-fwd{animation:turnOut .68s cubic-bezier(.5,.02,.3,1) forwards}
+.g-back{z-index:-1;animation:recede .6s ease forwards}
+.g-soft{animation:softOut .4s ease forwards}
+.g-open{animation:ghostFade .8s .05s ease forwards}
+@keyframes turnOut{0%{transform:perspective(2800px) rotateY(0);opacity:1;filter:brightness(1)}60%{opacity:1}100%{transform:perspective(2800px) rotateY(-102deg);opacity:0;filter:brightness(.78)}}
+@keyframes recede{to{opacity:0;transform:scale(.97) translateX(-12px)}}
+@keyframes softOut{to{opacity:0;transform:translateY(-8px) scale(.985)}}
+@keyframes ghostFade{to{opacity:0}}
+/* --- la page qui arrive --- */
+.page.enter-fwd{animation:pageIn .55s cubic-bezier(.2,.7,.2,1) backwards}
+.page.enter-soft{animation:pageIn .5s .08s cubic-bezier(.2,.7,.2,1) backwards}
+.page.enter-back{animation:turnIn .75s cubic-bezier(.3,.6,.2,1) backwards;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.page.enter-open{animation:pageOpen 1.05s .1s cubic-bezier(.22,.8,.3,1) backwards;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes turnIn{0%{opacity:0;transform:perspective(2800px) rotateY(-96deg)}30%{opacity:1}100%{opacity:1;transform:perspective(2800px) rotateY(0)}}
+@keyframes pageOpen{0%{opacity:0;transform:perspective(2600px) rotateY(-82deg)}30%{opacity:1}100%{opacity:1;transform:perspective(2600px) rotateY(0)}}
+/* ombre de pli + reflet doré qui balaie le papier */
+.page::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;background:linear-gradient(90deg,#2a1a0a66,#0000 65%)}
+.page.enter-open::before,.page.enter-back::before{animation:shade .95s ease-out backwards}
+@keyframes shade{from{opacity:1}to{opacity:0}}
+.page.enter-open::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;background:linear-gradient(105deg,#0000 30%,#fff9 50%,#0000 70%);transform:translateX(-100%);animation:sheen 1.1s .6s ease-out forwards}
+@keyframes sheen{to{transform:translateX(100%)}}
+/* --- apparition en cascade du contenu --- */
+.rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.14s + var(--i,0)*40ms)}
+.enter-back .rise{animation-delay:calc(.34s + var(--i,0)*30ms)}
+.enter-soft .rise{animation-delay:calc(.2s + var(--i,0)*35ms)}
+.enter-open .rise{animation-delay:calc(.55s + var(--i,0)*75ms)}
+.rise.fast{animation-duration:.4s;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* bouton « + Recette » */
+.fab.pop{animation:fabPop .55s .4s cubic-bezier(.3,1.4,.4,1) backwards}
+@keyframes fabPop{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:none}}
+.ghostfab{pointer-events:none;animation:fabOut .25s ease forwards}
+@keyframes fabOut{to{opacity:0;transform:translateY(12px) scale(.9)}}
+.in .card{transition:background .2s}.in .card:active{background:#7a2e2714}
+@media (prefers-reduced-motion:reduce){.page,.page::before,.page::after,.rise,.hero>*,.bookwrap,.bookwrap .flip,.fab{animation:none!important;transition:none!important}.ghost,.ghostfab{display:none!important}}
+.page h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:2.7rem;line-height:1.2;margin:8px 0 0}
+.page p{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:1.12rem;line-height:1.75;max-width:34ch;margin:12px auto}
+.orn{color:#8a6a3a;font-size:1.2rem}
+.pick{display:block;margin:2px auto;background:none;color:#23263f;font-family:"Pinyon Script",cursive;font-size:2.1rem;padding:2px 14px}
+.pick:hover,.pick:focus-visible{color:#7a2e27}
+.page .back{background:none;color:#6b5a40;font-family:"IM Fell English",Georgia,serif;font-style:italic;display:block;text-align:left;padding:0}
+.sig{font-family:"Pinyon Script",cursive;font-size:1.5rem;color:#3a2f5a;margin-top:6px}
+.in{text-align:left}
+.in h1{font-size:2.4rem}
+.in h3{font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.9rem;margin:18px 0 2px;color:#7a2e27}
+.in li,.in p{font-family:"IM Fell English",Georgia,serif;font-size:1.1rem}
+.in .mute{color:#6b5a40;font-family:"IM Fell English",Georgia,serif;font-style:italic}
+.in li::marker{color:#7a2e27}
+.in .card{background:none;border:0;border-bottom:1px dashed #b89f74;border-radius:0;padding:10px 2px;margin:0}
+.in .card b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.8rem;color:#23263f}
+.in input,.in textarea,.in select{background:#fffaf0aa;border-color:#cbb48a;color:#23263f;font-family:"IM Fell English",Georgia,serif;font-size:1.05rem}
+.in label{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-weight:400;color:#3a2f2a}
+.in button{background:none;color:#6b5a40;border:1px solid #cbb48a;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:1.05rem}
+.in #home,.in #back{border:0;padding:0}
+.in .pri{background:#7a2e27;color:#f3e6cc;border:0}
+.in .chip.on{background:#7a2e27;color:#f3e6cc;border-color:#7a2e27}
+.in .step{background:#fffaf06e;border-color:#cbb48a}
+.in .step b{font-family:"IM Fell English",Georgia,serif;font-size:1.1rem}
+.doodles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--ink);opacity:.08}
+.sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.fab{background:#7a2e27;color:#f3e6cc;font-family:"IM Fell English",Georgia,serif;font-style:italic;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));border-radius:99px;padding:14px 20px;box-shadow:0 4px 14px #0003}
+.info{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:#6b5a40;margin:6px 0}
+.tg{display:inline-block;font-family:"IM Fell English",Georgia,serif;font-size:.9rem;border:1px solid #cbb48a;border-radius:99px;padding:0 9px;margin:4px 4px 0 0;color:#6b5a40}
+.in .tm{padding:1px 9px;font-size:.9rem;margin-left:6px;border-radius:99px;white-space:nowrap}
+.cook li{font-size:1.3rem}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #b89f74;font-family:"IM Fell English",Georgia,serif;font-size:1.3rem;line-height:1.5;cursor:pointer}
+.ck.ok span:nth-child(2){text-decoration:line-through;opacity:.5}
+.bx{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #7a2e27;display:grid;place-items:center;color:#7a2e27;font-size:1rem}
+.ck.ok .bx{background:#7a2e27;color:#f3e6cc}
+.cl li{cursor:pointer}.cl li.got{text-decoration:line-through;opacity:.5}
+#tbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:9;pointer-events:none}
+#tbar button{pointer-events:auto;background:#23263f;color:#f3e6cc;border-radius:99px;font-family:"IM Fell English",Georgia,serif;box-shadow:0 4px 14px #0004}
+#tbar .done{background:#c0562f;animation:pl 1s infinite}@keyframes pl{50%{transform:scale(1.06)}}
+#toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#23263f;color:#f3e6cc;padding:8px 14px;border-radius:10px;z-index:10}
+
+/* ================= ESTHÉTIQUE DOUCE & ARRONDIE ================= */
+*{-webkit-tap-highlight-color:transparent}
+/* pages de papier */
+.page{border-radius:28px;padding:24px 20px 32px;border-color:#e4d3ab;box-shadow:0 22px 44px -16px #3a1f1040,0 4px 14px #3a1f1018,inset 0 1px 0 #fffc,inset 0 -18px 30px -24px #b89f7466}
+/* le livre */
+.book{border-radius:8px 20px 20px 8px}
+.book .bt{border-radius:12px}
+.book::after{border-radius:0 0 3px 3px}
+.bookwrap .inside{border-radius:5px 16px 16px 5px}
+.bookwrap .endp{border-radius:20px 8px 8px 20px}
+</style></head><body><svg class="doodles" aria-hidden="true"><defs><pattern id="dd" width="260" height="260" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(20,30)"><ellipse cx="30" cy="30" rx="28" ry="7"/><path d="M2 30v6q28 12 56 0v-6M2 36v6q28 12 56 0v-6M2 42v6q28 12 56 0v-6"/><rect x="24" y="20" width="12" height="7" rx="2"/><path d="M14 30q-2 10 0 16M46 32q2 8 0 14"/></g>
+<g transform="translate(150,30)"><path d="M0 14h80l-6 24H6z"/><path d="M-8 14h8M80 14h8"/><path d="M6 14q10-8 20 0t20 0t20 0t14 0"/><circle cx="20" cy="24" r="2"/><circle cx="44" cy="28" r="3"/><circle cx="60" cy="22" r="2"/></g>
+<g transform="translate(20,145)"><path d="M0 20h70q-4 30-35 30T0 20z"/><path d="M8 20q4-18 18-10M24 18q8-20 22-8M44 20q8-16 20-4"/><circle cx="52" cy="12" r="6"/><path d="M28 50v6h14v-6"/></g>
+<g transform="translate(165,150)"><circle cx="25" cy="25" r="24"/><circle cx="16" cy="16" r="3"/><circle cx="32" cy="12" r="2.5"/><circle cx="28" cy="30" r="3.5"/><circle cx="14" cy="34" r="2.5"/><circle cx="38" cy="38" r="2"/></g>
+<g transform="translate(95,100)"><path d="M0 30q10-30 35-30t35 30q-10-6-18-4q-8-12-17-12t-17 12q-8-2-18 4z"/><path d="M23 14l4 14M47 14l-4 14"/></g>
+<g transform="translate(105,200) rotate(-30)"><path d="M10 0q-10 20 0 36q10-16 0-36zM10 0q-4 20 0 36M10 36v20"/></g>
+<g transform="translate(200,120) rotate(-35)"><rect width="56" height="14" rx="7"/><path d="M12 3l6 8M26 3l6 8M40 3l6 8"/></g>
+</g></pattern></defs><rect width="100%" height="100%" fill="url(#dd)"/></svg><div class="wrap" id="app"></div>
+<script>
+const CATS=["Toutes","Entrées","Plats","Desserts","Boulangerie","Conserves","Boissons","Autres"];
+let recipes=[],q="",cat="Toutes",view="home",cur=null,portions=0,confirmDel=false;
+const $=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function parseNum(t){if(/^\d+\/\d+$/.test(t)){const[a,b]=t.split("/");return a/b}return parseFloat(t.replace(",","."))}
+function fmt(n){const r=Math.round(n*100)/100;return String(r).replace(".",",")}
+function scale(line,f){const m=line.match(/^(\d+(?:[.,]\d+)?|\d+\/\d+)(.*)$/);return m?fmt(parseNum(m[1])*f)+m[2]:line}
+
+function surprise(){if(!recipes.length){cat="Toutes";view="list";render();return}cur=recipes[Math.floor(Math.random()*recipes.length)];portions=+cur.base||0;view="detail";confirmDel=false;render();scrollTo(0,0)}
+function draw(){
+ if(view==="home"){
+  $.innerHTML=`<div class="hero"><h2>On mange quoi aujourd’hui ?</h2>
+  <svg viewBox="-110 0 360 260" width="320" height="231" style="max-width:100%;height:auto" aria-label="Illustration d’un couple qui cuisine ensemble">
+   <defs>
+    <linearGradient id="inox" x1="0" x2="1"><stop offset="0" stop-color="#7f8890"/><stop offset=".35" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#c3cad0"/><stop offset="1" stop-color="#6f7880"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2417"/><stop offset=".6" stop-color="#6e4530"/><stop offset="1" stop-color="#8a5a3c"/></linearGradient>
+    <radialGradient id="skin" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f8dcc4"/><stop offset="1" stop-color="#e8b996"/></radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f4"/><stop offset="1" stop-color="#e6ded4"/></linearGradient>
+    <linearGradient id="gris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4c6c8"/><stop offset="1" stop-color="#9a9da0"/></linearGradient>
+    <pattern id="rib" width="5" height="10" patternUnits="userSpaceOnUse"><path d="M2.5 0v10" stroke="#cfc5b8" stroke-opacity=".5"/></pattern>
+    <radialGradient id="batter" cx=".5" cy=".4"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#f1dcb0"/></radialGradient>
+   </defs>
+   <rect x="-106" y="6" width="352" height="250" rx="110" fill="var(--soft)"/>
+   <g clip-path="url(#cc)">
+   <g id="lui">
+   <path d="M-82 262q0-80 72-92h40q60 10 66 92z" fill="url(#gris)"/>
+   <path d="M-82 262q0-80 72-92h40q60 10 66 92z" fill="url(#rib)" opacity=".4"/>
+   <path d="M-6 140h34v34q-17 10-34 0z" fill="#e0ae8a"/>
+   <path d="M-14 170q25 18 50 0" fill="none" stroke="#c8cacc" stroke-width="7" stroke-linecap="round"/>
+   <ellipse cx="-27" cy="100" rx="7" ry="10" fill="#eab894"/><ellipse cx="49" cy="100" rx="7" ry="10" fill="#eab894"/>
+   <ellipse cx="11" cy="90" rx="37" ry="46" fill="url(#skin)"/>
+   <ellipse cx="2" cy="58" rx="16" ry="9" fill="#fff" opacity=".35"/>
+   <path d="M-24 100q-1 32 16 44q19 8 38 0q17-12 16-44q-5 14-12 17q-10-8-23-8t-23 8q-7-3-12-17z" fill="#5a3523"/>
+   <path d="M-2 121q13 9 26 0q-13 3-26 0z" fill="#c9787a"/><path d="M-2 121q13 4 26 0" stroke="#3e2418" stroke-width="1.5" fill="none"/>
+   <path d="M-16 80q9-6 18-1M20 79q9-5 18 1" stroke="#4a2c1e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+   <circle cx="-4" cy="92" r="2.8" fill="#4d4a3a"/><circle cx="27" cy="92" r="2.8" fill="#4d4a3a"/>
+   <path d="M-10 91q6-4 12 0M21 91q6-4 12 0" stroke="#2b1c15" stroke-width="1.4" fill="none"/>
+   <g fill="#fff" fill-opacity=".2" stroke="#8e8984" stroke-width="2"><circle cx="-4" cy="93" r="12"/><circle cx="27" cy="93" r="12"/></g>
+   <path d="M8 92q3.5-3 7 0M-16 90l-10-3M39 90l10-3" stroke="#8e8984" stroke-width="2" fill="none"/>
+   <path d="M11 96q-3 10-1 14q3 2 6 0" stroke="#c98f6e" stroke-width="1.6" fill="none"/>
+   <path d="M-56 214q-10-26 2-56" stroke="#9fa2a5" stroke-width="18" fill="none" stroke-linecap="round"/>
+   <path d="M-46 150l-6-46" stroke="#b07a4a" stroke-width="5" stroke-linecap="round"/><ellipse cx="-52" cy="98" rx="7" ry="10" fill="#b07a4a"/>
+   <circle cx="-48" cy="152" r="9" fill="#eab894"/>
+  </g>
+   
+   <path d="M66 80q-12 50 2 72q20 6 104 0q14-22 2-72z" fill="url(#hair)"/>
+   <path d="M30 260q2-70 64-82h52q62 12 64 82z" fill="url(#top)"/>
+   <path d="M30 260q2-70 64-82h52q62 12 64 82z" fill="url(#rib)"/>
+   <path d="M104 148h32v32q-16 10-32 0z" fill="#e3b08e"/>
+   <path d="M84 176q36 42 72 0q-10 26-36 30q-26-4-36-30z" fill="#efc7a8"/>
+   <path d="M84 176q36 46 72 0" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="3 2" stroke-linecap="round"/>
+   <path d="M98 172q22 22 44 0" fill="none" stroke="#d9b36f" stroke-width="1"/><circle cx="120" cy="184" r="2.5" fill="#d9b36f"/>
+   <path d="M82 70q-4 60 18 78q20 12 40 0q22-18 18-78q-18-22-38-22t-38 22z" fill="url(#skin)"/>
+   <path d="M76 98q-8-56 44-58q46 0 48 50q-8-26-38-36q2 14-14 20q-18 6-40 24z" fill="url(#hair)"/>
+   <path d="M126 44q42 6 46 54q2 34-6 54q-6-30-18-48q-10-26-22-60z" fill="url(#hair)"/>
+   <path d="M132 52q18 18 24 52" stroke="#a06b48" stroke-width="1.5" fill="none" opacity=".6"/>
+   <path d="M88 96q10-6 20-1M128 95q10-5 18 2" stroke="#4a2e20" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M90 107q8-6 16 0q-8 5-16 0zM130 107q8-6 16 0q-8 5-16 0z" fill="#fff"/>
+   <circle cx="98" cy="107" r="3.4" fill="#6b6a4a"/><circle cx="138" cy="107" r="3.4" fill="#6b6a4a"/>
+   <circle cx="98" cy="107" r="1.5" fill="#1f1612"/><circle cx="138" cy="107" r="1.5" fill="#1f1612"/>
+   <path d="M89 106q9-7 18 0M129 106q9-7 18 0" stroke="#2b1c15" stroke-width="1.6" fill="none"/>
+   <g fill="#ffffff" fill-opacity=".25" stroke="#d2ae74" stroke-width="1.8"><path d="M82 98q14-4 28 0q2 14-6 20q-12 3-20-2q-4-8-2-18z"/><path d="M124 98q14-4 28 0q2 10-2 18q-8 5-20 2q-8-6-6-20z"/></g>
+   <path d="M110 100q7-3 14 0" stroke="#d2ae74" stroke-width="1.6" fill="none"/>
+   <path d="M117 112q-3 12-1 16q3 2 7 0" stroke="#c98f6e" stroke-width="1.6" fill="none"/>
+   <path d="M102 133q18 5 36 0q-3 17-18 17t-18-17z" fill="#a94552"/><path d="M105 134q15 4 30 0l-1 5q-14 3-28 0z" fill="#fff"/><path d="M110 145q10 4 20 0" stroke="#d9707c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 131q4 3 3 6M140 131q-4 3-3 6" stroke="#c98f6e" stroke-width="1.4" fill="none"/>
+   <ellipse cx="94" cy="128" rx="7" ry="4" fill="#f0a49b" opacity=".35"/><ellipse cx="144" cy="128" rx="7" ry="4" fill="#f0a49b" opacity=".35"/>
+   <path d="M150 178l-64 82" stroke="#8a5a3c" stroke-width="2"/>
+   <path d="M56 214q-10-24 14-40" stroke="#ecc2a0" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <g stroke="#b7bec5" stroke-width="1.6" fill="none"><path d="M146 206l16-38" stroke-width="3" stroke="#8d969e"/><path d="M162 168q-14-16-4-30q14 10 4 30z"/><path d="M162 168q-4-18 6-30q8 16-6 30z"/><path d="M162 168q-10-18-2-30"/></g>
+   <clipPath id="cc"><rect x="-106" y="6" width="352" height="250" rx="110"/></clipPath><g clip-path="url(#cc)"><path d="M-110 200h360v52h-360z" fill="#4a4e54"/><path d="M-110 200h360" stroke="#7d828a" stroke-width="2"/><path d="M-110 252h360v10h-360z" fill="#2c2f33"/><path d="M20 214l40 -8M170 236l50-10" stroke="#5c6168" stroke-width="1.2"/></g>
+   <path d="M60 212h120q-6 44-60 44t-60-44z" fill="url(#inox)"/>
+   <ellipse cx="120" cy="212" rx="60" ry="9" fill="#dfe4e8" stroke="#99a2aa"/>
+   <ellipse cx="120" cy="213" rx="50" ry="5.5" fill="url(#batter)"/>
+   <path d="M74 222q8 22 30 28" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/>
+   <path d="M60 206q-8 2-6 10t10 6q6-2 6-8z" fill="#ecc2a0"/>
+   <path d="M140 196q10-6 16 0q4 8-4 14q-10 4-14-4z" fill="#ecc2a0"/>
+   
+  </g>
+  </svg>
+  <div class="bookwrap" id="bw"><div class="inside" aria-hidden="true"></div><div class="flip"><button class="book" id="open" aria-label="Ouvrir le livre de recettes"><span class="bt">Nos recettes</span><span class="bs">ouvrir le livre</span></button><div class="endp" aria-hidden="true">❦</div></div></div></div>`;
+  document.getElementById("open").onclick=openBook;
+ }else if(view==="book"){
+  $.innerHTML=`<div class="page"><button class="back" id="cov">← Couverture</button>
+  <h1>Le carnet de la maison</h1><div class="orn">❦</div>
+  <p>Ici, chaque recette a été préparée avec amour, goûtée, parfois ratée, souvent refaite, et testée à deux avant de trouver sa place dans ces pages.</p>
+  <p>Choisissez une page, on vous attend en cuisine.</p>
+  <div class="orn">~ ✦ ~</div>
+  <button class="pick" data-p="rnd">Surprends-moi</button>
+  <button class="pick" data-p="Entrées">Entrées</button>
+  <button class="pick" data-p="Plats">Plats</button>
+  <button class="pick" data-p="Desserts">Desserts</button>
+  <button class="pick" data-p="Boulangerie">Boulangerie</button>
+  <button class="pick" data-p="Toutes">Tout le carnet</button>
+  <div class="orn">❦</div><div class="sig">Avec amour</div></div>`;
+  document.getElementById("cov").onclick=()=>go(()=>{view="home";render()},"home");
+  $.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==="rnd")return go(surprise);go(()=>{cat=p;q="";view="list";render()})});
+ }else if(view==="list"){
+  const nq=norm(q);
+  const list=recipes.filter(r=>(cat==="Toutes"||r.cat===cat)&&(!nq||norm(r.title+" "+r.ing+" "+r.cat+" "+(r.tags||[]).join(" ")).includes(nq))).sort((a,b)=>a.title.localeCompare(b.title));
+  $.innerHTML=`<div class="page in"><button id="home">← Le livre</button><h1>${cat==="Toutes"?"Tout le carnet":cat}</h1>
+  <input id="s" placeholder="Rechercher un plat, un ingrédient…" value="${esc(q)}">
+  <div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>
+  ${list.length?list.map(r=>`<div class="card" data-id="${esc(r.id)}"><b>${esc(r.title)}</b><div class="mute">${esc(r.cat)}${r.base?` · ${esc(r.base)} portions`:""}${(r.tags||[]).length?" · "+esc(r.tags.join(", ")):""}</div></div>`).join(""):`<p class="mute">${recipes.length?"Aucune recette trouvée.":"Pas encore de recette. Ajoutez la première !"}</p>`}
+  <div class="row" style="margin:24px 0 80px"><button id="exp">Exporter</button><button id="crs">🛒 Courses (${courses.length})</button><button id="imp">Importer</button><input type="file" id="f" accept=".json" hidden></div></div>
+  <button class="pri fab" id="add">+ Recette</button>`;
+  document.getElementById("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(recipes,null,1)],{type:"application/json"}));a.download="recettes.json";a.click()};
+  document.getElementById("crs").onclick=()=>go(()=>{view="courses";render()});
+  const fi=document.getElementById("f");document.getElementById("imp").onclick=()=>fi.click();
+  fi.onchange=async()=>{try{const arr=JSON.parse(await fi.files[0].text());for(const d of arr)if(d&&d.id&&d.title)await save(d);render();toast("Recettes importées.")}catch{toast("Fichier invalide.")}};
+  const s=document.getElementById("s");s.oninput=()=>{q=s.value;const p=s.selectionStart;render();const n=document.getElementById("s");n.focus();n.setSelectionRange(p,p)};
+  $.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c;fx={stag:1};render()});
+  $.querySelectorAll(".card").forEach(c=>c.onclick=()=>go(()=>{cur=recipes.find(r=>r.id===c.dataset.id);portions=+cur.base;view="detail";confirmDel=false;render()}));
+  document.getElementById("home").onclick=()=>go(()=>{view="book";render()},"back");
+  document.getElementById("add").onclick=()=>go(()=>{cur=null;view="edit";render()});
+ }else if(view==="detail"){
+  const f=cur.base?portions/cur.base:1;
+  $.innerHTML=`<div class="page in"><button id="back">← Retour</button><h1>${esc(cur.title)}</h1><div class="mute">${esc(cur.cat)}</div>${tags(cur)}${info(cur)}<div class="row" style="flex-wrap:wrap;margin-top:10px"><button id="ck">👩‍🍳 Mode cuisine</button><button id="cs">${courses.includes(cur.id)?"✓ Dans les courses":"🛒 Ajouter aux courses"}</button></div>
+  ${cur.base?`<div class="step"><button id="m">−</button><b style="flex:1;text-align:center">${portions} portion${portions>1?"s":""}</b><button id="p">+</button></div>`:""}
+  <h3>Ingrédients</h3><ul>${cur.ing.split("\n").filter(Boolean).map(l=>`<li>${esc(scale(l.trim(),f))}</li>`).join("")}</ul>
+  <h3>Préparation</h3><ol>${cur.steps.split("\n").filter(Boolean).map(l=>`<li>${esc(l)}${tbtn(l)}</li>`).join("")}</ol>
+  <div class="row" style="margin-top:20px"><button id="ed">Modifier</button><button id="del">${confirmDel?"Confirmer la suppression":"Supprimer"}</button></div></div>`;
+  document.getElementById("back").onclick=()=>go(()=>{view="list";render()},"back");
+  if(cur.base){document.getElementById("m").onclick=()=>{if(portions>1){portions--;render()}};
+  document.getElementById("p").onclick=()=>{portions++;render()};}
+  document.getElementById("ck").onclick=async()=>{done=new Set();go(()=>{view="cook";render()});try{wl=await navigator.wakeLock.request("screen")}catch{}};
+  document.getElementById("cs").onclick=()=>{setCourses(courses.includes(cur.id)?courses.filter(x=>x!==cur.id):[...courses,cur.id]);render()};
+  document.getElementById("ed").onclick=()=>go(()=>{view="edit";render()});
+  document.getElementById("del").onclick=async()=>{if(!confirmDel){confirmDel=true;render();return}await remove(cur.id);go(()=>{view="list";render()},"soft")};
+ }else if(view==="cook"){
+  const f=cur.base?portions/cur.base:1,st=cur.steps.split("\n").filter(Boolean);
+  $.innerHTML=`<div class="page in cook"><button id="back">← Quitter le mode cuisine</button><h1>${esc(cur.title)}</h1>${info(cur)}
+  <h3>Ingrédients</h3><ul>${cur.ing.split("\n").filter(Boolean).map(l=>`<li>${esc(scale(l.trim(),f))}</li>`).join("")}</ul>
+  <h3>Étapes</h3>${st.map((l,i)=>`<div class="ck ${done.has(i)?"ok":""}" data-i="${i}"><span class="bx">${done.has(i)?"✓":i+1}</span><span style="flex:1">${esc(l)}${tbtn(l)}</span></div>`).join("")}
+  ${done.size===st.length?`<p class="orn" style="text-align:center">❦ Bon appétit ! ❦</p>`:""}</div>`;
+  document.getElementById("back").onclick=()=>{wl?.release?.();wl=null;go(()=>{view="detail";render()},"back")};
+  $.querySelectorAll(".ck").forEach(c=>c.onclick=()=>{const i=+c.dataset.i;done.has(i)?done.delete(i):done.add(i);render()});
+ }else if(view==="courses"){
+  const sel=courses.map(id=>recipes.find(r=>r.id===id)).filter(Boolean);
+  $.innerHTML=`<div class="page in"><button id="back">← Retour</button><h1>Liste de courses</h1>
+  ${sel.length?sel.map(r=>`<h3>${esc(r.title)}</h3><ul class="cl">${r.ing.split("\n").filter(Boolean).map(l=>`<li data-k="${esc(r.id+"|"+l)}" class="${got.has(r.id+"|"+l)?"got":""}">${esc(l)}</li>`).join("")}</ul><button class="rm" data-id="${esc(r.id)}">Retirer de la liste</button>`).join("")+`<p style="margin-top:24px"><button id="clr">Vider la liste</button></p>`:`<p class="mute">La liste est vide. Sur la page d’une recette, touchez « 🛒 Ajouter aux courses ».</p>`}</div>`;
+  document.getElementById("back").onclick=()=>go(()=>{view="list";render()},"back");
+  $.querySelectorAll(".cl li").forEach(li=>li.onclick=()=>{const k=li.dataset.k;got.has(k)?got.delete(k):got.add(k);LSs("got",[...got]);li.classList.toggle("got")});
+  $.querySelectorAll(".rm").forEach(b=>b.onclick=()=>{setCourses(courses.filter(x=>x!==b.dataset.id));render()});
+  const c=document.getElementById("clr");if(c)c.onclick=()=>{got=new Set();LSs("got",[]);setCourses([]);render()};
+ }else{
+  const r=cur||{title:"",cat:"Plats",base:4,ing:"",steps:""};
+  $.innerHTML=`<div class="page in"><button id="back">← Annuler</button><h1>${cur?"Modifier":"Nouvelle recette"}</h1>
+  <label>Nom</label><input id="t" value="${esc(r.title)}">
+  <div class="row"><div style="flex:1"><label>Catégorie</label><select id="c">${CATS.slice(1).map(c=>`<option ${c===r.cat?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div style="width:110px"><label>Portions</label><input id="b" type="number" min="1" value="${esc(r.base)}" placeholder="—"></div></div>
+  <label>Ingrédients <span class="mute">(un par ligne, quantité au début : « 200 g farine »)</span></label><textarea id="i">${esc(r.ing)}</textarea>
+  <label>Étiquettes <span class="mute">(séparées par des virgules : Noël, rapide…)</span></label><input id="g" value="${esc((r.tags||[]).join(", "))}">
+  <label>Étapes <span class="mute">(une par ligne)</span></label><textarea id="e">${esc(r.steps)}</textarea>
+  <p><button class="pri" id="save">Enregistrer</button></p></div>`;
+  document.getElementById("back").onclick=()=>go(()=>{view=cur?"detail":"list";render()},"back");
+  document.getElementById("save").onclick=async()=>{
+   const v=id=>document.getElementById(id).value;
+   if(!v("t").trim())return;
+   const d={id:cur?.id||"r"+Date.now(),title:v("t").trim(),cat:v("c"),base:+v("b")>0?Math.max(1,Math.round(+v("b"))):null,ing:v("i"),steps:v("e"),tags:v("g").split(",").map(x=>x.trim()).filter(Boolean)};
+   await save(d);cur=d;portions=d.base;go(()=>{view="detail";render()},"soft");
+  };
+ }
+}
+function local(){try{return JSON.parse(localStorage.getItem("recettes")||"[]")}catch{return[]}}
+function persistLocal(){try{localStorage.setItem("recettes",JSON.stringify(recipes))}catch{}}
+let DB=null,courses=[],got=new Set(),timers=[],wl=null,done=new Set(),AC;
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+courses=LS("courses",[]);got=new Set(LS("got",[]));
+function toast(m){const t=document.createElement("div");t.id="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3000)}
+async function save(d){const i=recipes.findIndex(r=>r.id===d.id);i<0?recipes.push(d):recipes[i]=d;persistLocal();if(DB)try{await DB.doc("recettes/"+d.id).set(d)}catch{toast("Enregistrement partagé impossible, gardé sur cet appareil.")}}
+async function remove(id){recipes=recipes.filter(r=>r.id!==id);persistLocal();if(DB)try{await DB.doc("recettes/"+id).delete()}catch{}}
+async function setCourses(ids){courses=ids;LSs("courses",ids);if(DB)try{await DB.doc("partage/courses").set({ids})}catch{}}
+function mins(s){const t=norm(s);let m=t.match(/(\d+)\s*h(?:eures?)?\s*(\d+)?/);if(m)return +m[1]*60+(+m[2]||0);m=t.match(/(\d+)(?:\s*(?:a|-)\s*\d+)?\s*(?:min|mn)/);return m?+m[1]:0}
+const fmtM=m=>m>=60?`${m/60|0} h${m%60?" "+String(m%60).padStart(2,"0"):""}`:`${m} min`;
+const tbtn=l=>{const m=mins(l);return m?`<button class="tm" data-m="${m}">⏱ ${fmtM(m)}</button>`:""};
+const tags=r=>(r.tags||[]).length?`<div>${r.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join("")}</div>`:"";
+function info(r){const T=(r.steps.match(/(\d{3})\s*°/)||[])[1],M=r.steps.split("\n").reduce((a,l)=>a+mins(l),0);return T||M?`<div class="info">${M?`⏱ environ ${fmtM(M)}`:""}${T&&M?" · ":""}${T?`🔥 four à ${T} °C`:""}</div>`:""}
+const tb=document.createElement("div");tb.id="tbar";document.body.append(tb);
+function startTimer(m,l){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch{}timers.push({end:Date.now()+m*6e4,l});tick()}
+function beep(){try{[0,.8].forEach(d=>{const o=AC.createOscillator();o.connect(AC.destination);o.frequency.value=880;o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.5)})}catch{}navigator.vibrate?.([300,150,300])}
+function tick(){tb.innerHTML="";timers.forEach((t,i)=>{const s=Math.max(0,Math.round((t.end-Date.now())/1000));if(!s&&!t.r){t.r=1;beep()}const b=document.createElement("button");b.className=s?"":"done";b.textContent=(s?`⏱ ${s/60|0}:${String(s%60).padStart(2,"0")}`:"🔔 C’est prêt !")+` · ${t.l} ✕`;b.onclick=()=>{timers.splice(i,1);tick()};tb.append(b)})}
+setInterval(()=>timers.length&&tick(),1000);
+
+const SEED=[
+{id:"s-subway",title:"Pain Subway",cat:"Boulangerie",base:5,
+ing:`600 g de farine
+340 g d’eau
+6 g de levure sèche
+20 g de lait en poudre
+15 g de sucre
+7 g de sel
+65 g d’huile de tournesol
+Un peu de lait pour badigeonner
+Enrobage : origan, ail en poudre, herbes de Provence`,
+steps:`Mélanger ensemble l’eau et la levure.
+Pétrir 5 minutes l’ensemble des ingrédients.
+Laisser reposer 1 h 15.
+Diviser en 5 pâtons d’environ 200 g.
+Façonner 5 baguettes façon Subway, légèrement aplaties.
+Badigeonner les baguettes de lait.
+Saupoudrer du mélange origan, ail et herbes de Provence.
+Laisser reposer 1 h sous un torchon.
+Préchauffer le four à 200 °C, cuire 18 à 20 minutes.
+Laisser refroidir avant de trancher.`},
+{id:"s-mie",title:"Pain de mie moelleux",cat:"Boulangerie",base:1,
+ing:`450 g de farine T45
+8 g de levure sèche
+150 g d’eau
+150 g de lait
+30 g d’huile
+1 c. à café de sel
+1 c. à soupe de sucre
+1 c. à soupe de miel`,
+steps:`Diluer la levure dans l’eau.
+Mélanger les ingrédients secs.
+Ajouter les liquides.
+Pétrir 10 minutes.
+Laisser reposer 1 h.
+Façonner et placer dans le moule.
+Laisser reposer encore 1 h.
+Cuire 35 minutes à 180 °C.`},
+{id:"s-afghan",title:"Pain afghan (Naan Afghani)",cat:"Boulangerie",base:4,
+ing:`500 g de farine T55 ou T65
+300 g d’eau
+7 g de levure sèche
+1 c. à café de sucre
+1 c. à café de sel
+2 c. à soupe d’huile
+En option : graines de nigelle ou de sésame
+Dorure : jaune d’œuf et un peu de lait`,
+steps:`Mélanger l’eau, le sucre et la levure, laisser activer 10 minutes.
+Pétrir l’ensemble 8 à 10 minutes.
+Laisser reposer 1 h.
+Façonner 4 boules en ovales, dorer et parsemer de sésame ou de nigelle.
+Cuire à 240 °C pendant 8 à 10 minutes.`},
+{id:"s-bagels",title:"Bagels",cat:"Boulangerie",base:8,
+ing:`600 g de farine T45
+300 g d’eau
+40 g de sucre
+10 g de sel
+40 g de levure
+20 g d’huile d’olive
+Dorure : œuf et un peu de lait
+Graines de sésame`,
+steps:`Mélanger tous les ingrédients jusqu’à obtenir une pâte homogène.
+Laisser reposer 1 h, puis façonner 8 boules et former les anneaux.
+Laisser reposer encore 1 h.
+Préparer le bain de pochage : 2 L d’eau, 15 g de sucre, 20 g de sel, 20 g de maïzena.
+Pocher 1 minute d’un côté, 30 secondes de l’autre.
+Dorer à l’œuf et au lait, parsemer de sésame.
+Enfourner 15 minutes à 220 °C.`},
+{id:"s-naan",title:"Naan",cat:"Boulangerie",base:null,
+ing:`250 g de farine
+1/2 sachet de levure
+60 g de crème ou de yaourt
+1 c. à soupe d’huile
+1/2 c. à café de sucre
+1/2 c. à café de sel
+90 g d’eau environ`,
+steps:`Diluer ensemble la levure, le yaourt, l’huile, le sucre, le sel et l’eau.
+Mettre la farine dans un saladier.
+Ajouter les liquides progressivement en mélangeant.
+Laisser reposer 45 minutes à 1 h.
+Diviser, étaler, puis cuire.`},
+{id:"s-cocotte",title:"Pain cocotte au levain",cat:"Boulangerie",base:1,
+ing:`440 g de farine T00
+60 g de farine de seigle
+100 g de levain
+340 g d’eau
+10 g de sel
+20 g d’eau (avec le sel)`,
+steps:`Mettre les 340 g d’eau, le levain et les farines dans un saladier.
+Mélanger légèrement, laisser en autolyse 30 minutes.
+Ajouter le sel et les 20 g d’eau, mélanger, repos 40 minutes.
+Faire 3 à 4 rabats à 40 minutes d’intervalle.
+Laisser reposer quelques heures à 28-30 °C.
+Façonner quand la pâte est agréable et riche en air.
+Façonner fermement, placer dans le banneton : 8 h au frigo minimum.
+Cuire en cocotte à 255 °C : 20 minutes avec le couvercle, puis 20 minutes sans.`},
+{id:"s-pizza1",title:"Pâte à pizza facile",cat:"Boulangerie",base:null,
+ing:`300 g de farine T00
+200 g d’eau
+7 g de sel
+5 g de levure fraîche
+Un filet d’huile d’olive`,
+steps:`Réunir la farine, l’eau, le sel, la levure et le filet d’huile.
+Bien mélanger au rabat pendant 7 à 10 minutes.
+Faire 2 rabats à 30 minutes d’intervalle.
+Bouler, puis laisser reposer entre 1 et 3 heures.
+Cuire entre 350 et 400 °C.`},
+{id:"s-pizza2",title:"Pâte à pizza niveau 2",cat:"Boulangerie",base:3,
+ing:`355 g de farine
+237 g d’eau
+10 g d’huile d’olive
+8,3 g de sel
+0,9 g de levure sèche (pour 6 h de pousse, ou 0,45 g pour 12 h)`,
+steps:`Mélanger ensemble la farine et l’eau, puis ajouter le reste et bien mélanger.
+Faire un premier rabat.
+30 minutes plus tard : stretch and fold.
+30 minutes plus tard : stretch and fold.
+30 minutes plus tard : boulage et rabat, puis façonnage des 3 pâtons de 200 g.
+Laisser reposer selon la levure à 20-22 °C ambiant : 0,9 g = 6 h, 0,45 g = 12 h.`},
+{id:"s-burger",title:"Pain burger",cat:"Boulangerie",base:4,
+ing:`300 g de farine
+1 œuf
+30 g de beurre
+4 g de levure sèche
+12 cl de lait (+ 3 à 5 cl si besoin)
+1 c. à soupe de sucre
+1 c. à café de sel
+Dorure : jaune d’œuf
+Graines de sésame`,
+steps:`Mélanger tous les ingrédients.
+Si besoin, rajouter un tout petit peu de lait pour obtenir une jolie pâte homogène.
+Laisser reposer 1 h.
+Bouler 4 pains d’environ 135 g.
+Laisser reposer 1 h, puis dorer au jaune d’œuf et parsemer de sésame.
+Cuire à 190 °C : 10 minutes en cocotte, puis environ 8 minutes sans.`},
+{id:"s-cinnamon",title:"Petites brioches à la cannelle (cinnamon rolls)",cat:"Desserts",base:12,
+ing:`350 g de farine
+60 g de beurre ramolli
+50 g de sucre
+15 g de levure de boulanger
+12 cl de lait à peine tiède
+1 œuf
+1/2 c. à café de sel
+50 g de beurre fondu (garniture)
+30 g de sucre (garniture)
+2 c. à soupe de cannelle (garniture)
+1 œuf pour la dorure
+55 g de beurre (glaçage)
+85 g de fromage Philadelphia (glaçage)
+190 g de sucre (glaçage)
+Un peu de vanille liquide (glaçage)`,
+steps:`Diluer la levure dans le lait tiède. Dans un saladier, mettre la farine, faire un puits et y verser le lait et la levure.
+Ajouter le sucre, le sel, l’œuf et le beurre ramolli, mélanger le tout à la main.
+Fariner le plan de travail et pétrir la boule de pâte : elle doit devenir ferme, sans être trop collante.
+Pétrir au moins 5 minutes.
+Former une boule, la remettre dans le saladier, couvrir d’un torchon et laisser gonfler 2 h à l’abri des courants d’air.
+Étaler la pâte au rouleau sur le plan fariné, sur 30 cm de large et environ 3 mm d’épaisseur.
+Dans un bol, mélanger le beurre fondu, le sucre et la cannelle, puis l’étaler sur la pâte (au pinceau par exemple).
+Rouler la pâte dans le sens de la longueur.
+Couper le rouleau en tranches égales.
+Les déposer sur une plaque recouverte de papier cuisson, laisser lever environ 1 h, jusqu’à ce qu’elles aient doublé de volume.
+Préchauffer le four à 180 °C. Battre l’œuf à la fourchette et dorer légèrement le dessus des roulés au pinceau.
+Cuire 15 minutes, puis laisser refroidir la plaque avec les roulés sur une grille.
+Glaçage : faire fondre le beurre, puis mélanger tous les ingrédients ensemble.
+Une fois le mélange homogène, étaler le glaçage sur les roulés encore chauds.`},
+{id:"s-breton",title:"Gâteau breton au caramel",cat:"Desserts",base:6,
+ing:`400 g de farine
+250 g de beurre ramolli
+1/2 sachet de levure
+200 g de sucre
+1 œuf entier
+4 jaunes d’œuf (3 pour la pâte, 1 pour dorer)
+240 g de sucre en poudre (crème de caramel)
+8 cl d’eau (crème de caramel)
+15 cl de crème liquide (crème de caramel)`,
+steps:`Crème de caramel : mettre le sucre dans une casserole avec l’eau, faire fondre à feu doux, puis augmenter le feu jusqu’à ce que le caramel devienne roux.
+Ajouter très doucement la crème, en petite quantité, en remuant, puis laisser à feu doux pour que ça épaississe.
+Gâteau : mélanger la farine, le sucre et la levure. Ajouter l’œuf, 3 jaunes et le beurre ramolli (pas fondu).
+Mélanger longuement à la main pour obtenir une pâte sablée collante.
+Séparer la boule de pâte en deux : étaler une moitié au fond d’un moule à manqué.
+Recouvrir de crème de caramel.
+Étaler l’autre moitié de pâte avant de la poser par-dessus le caramel.
+Dorer au jaune d’œuf, puis quadriller à la fourchette.
+Cuire 30 à 35 minutes à 180 °C.`},
+{id:"s-muffins",title:"Muffins framboise & chocolat blanc",cat:"Desserts",base:6,
+ing:`150 g de farine
+1/2 sachet de levure chimique
+1 pincée de sel
+75 g de sucre
+2 œufs
+10 cl de lait (jusqu’à 15 cl)
+50 g de beurre fondu
+100 g de framboises
+100 g de chocolat blanc`,
+steps:`Mélanger la farine, la levure, le sel et le sucre.
+Ajouter les 2 œufs et le lait, mélanger.
+Incorporer le beurre fondu.
+Ajouter délicatement les framboises et le chocolat blanc à la préparation.
+Enfourner à 180 °C pendant environ 30 minutes, en surveillant la cuisson.`},
+{id:"s-banane",title:"Gâteau à la banane",cat:"Desserts",base:6,
+ing:`4 bananes
+160 g de beurre fondu
+4 œufs
+200 g de sucre
+250 g de farine
+1 sachet de levure chimique
+1 sachet de sucre vanillé`,
+steps:`Écraser les bananes à la fourchette.
+Dans un saladier, mélanger les œufs et le sucre.
+Ajouter la farine, le beurre fondu, la levure et le sucre vanillé.
+Incorporer les bananes à la préparation.
+Cuire 35 minutes à 180 °C.`},
+{id:"s-meringues",title:"Meringues",cat:"Desserts",base:30,
+ing:`4 blancs d’œufs
+250 g de sucre
+1 pincée de sel`,
+steps:`Sortir les œufs du frigo 15 minutes avant de commencer.
+Battre les blancs en neige ferme avec la pincée de sel, puis ajouter le sucre petit à petit en continuant de battre.
+Préchauffer le four à 120 °C et former des petits tas de meringue sur du papier sulfurisé.
+Enfourner environ 50 minutes : les meringues seront croquantes dehors et moelleuses dedans.`},
+{id:"s-citron",title:"Tarte au citron meringuée",cat:"Desserts",base:8,
+ing:`1 pâte sablée
+3 œufs
+20 cl de Pulco citron à diluer
+120 g de sucre
+2 c. à soupe de farine
+3 blancs d’œufs (meringue)
+80 g de sucre glace (meringue)`,
+steps:`Étaler la pâte dans un moule à tarte, la recouvrir de papier sulfurisé et de quelques tranches de pain pour qu’elle ne gonfle pas.
+Précuire 10 minutes à 180 °C.
+Mélanger les œufs, le sucre, le Pulco et la farine.
+Verser sur la pâte précuite et renfourner 10 minutes à 180 °C.
+Monter les blancs en neige avec le sucre glace.
+Laisser tiédir la tarte, étaler les blancs à la spatule sur le dessus et faire un dessin à la fourchette.
+Enfourner 5 à 10 minutes, jusqu’à ce que les blancs soient dorés.
+À déguster froid.`},
+{id:"s-tiracafe",title:"Tiramisu au café",cat:"Desserts",base:null,
+ing:`250 g de mascarpone
+3 œufs
+100 g de sucre
+Biscuits à la cuillère
+Café expresso
+Poudre de cacao`,
+steps:`Séparer les blancs des jaunes. Mélanger les jaunes et le sucre jusqu’à ce que le mélange soit lisse.
+Ajouter le mascarpone et mélanger jusqu’à ce que ce soit homogène.
+Faire couler un expresso et le laisser refroidir.
+Monter les blancs en neige, puis les ajouter doucement au mélange jaunes et mascarpone.
+Dans un plat, disposer les biscuits imbibés de café froid, puis une couche de crème, puis des biscuits imbibés, puis de la crème.
+Laisser au frigo au moins 4 h. Au moment de servir, saupoudrer de cacao.`},
+{id:"s-tirafruits",title:"Tiramisu fruits rouges & spéculoos",cat:"Desserts",base:null,
+ing:`250 g de mascarpone
+2 œufs
+70 g de sucre
+1 sachet de sucre vanillé
+Spéculoos
+Fruits rouges surgelés`,
+steps:`Séparer les blancs des jaunes et monter les blancs en neige.
+Mélanger les jaunes et les sucres jusqu’à ce que le mélange soit lisse.
+Ajouter le mascarpone et mélanger jusqu’à ce que ce soit homogène.
+Incorporer délicatement les blancs, sans les casser.
+Monter le tiramisu : d’abord les spéculoos, puis la crème, puis les fruits rouges.
+Laisser au frais au moins 4 h.`},
+{id:"s-biscitron",title:"Petits biscuits au citron",cat:"Desserts",base:15,
+ing:`1 œuf
+100 g de beurre mou (laisser ramollir 10 minutes à l’air libre)
+120 g de sucre
+300 g de farine
+1/2 sachet de levure chimique
+1 citron (le jus)
+Sucre glace et sucre pour l’enrobage`,
+steps:`Mélanger l’œuf et le beurre au batteur.
+Ajouter le jus de citron et les 120 g de sucre, mélanger.
+Ajouter le mélange farine et levure, mélanger à la main pour faire pénétrer toute la farine.
+Former une boule de pâte, la laisser dans un bol filmé de papier sulfurisé, 30 minutes au frigo.
+Préparer un bol de sucre glace et un bol de sucre.
+Allumer le four à 180 °C.
+Mettre du papier sulfurisé sur une plaque de cuisson.
+Prendre un peu de pâte à l’aide d’une cuillère à soupe et former dans la main une boule d’environ 4 cm.
+Rouler les boules dans le sucre, puis dans le sucre glace.
+Poser les boules sur le papier sulfurisé, puis mettre la plaque au frigo 15 minutes.
+Enfourner la plaque environ 15 minutes.`},
+{id:"s-brioche",title:"Brioche tressée",cat:"Boulangerie",base:null,
+ing:`200 ml de lait
+2 œufs
+1 c. à café de sel
+80 g de sucre
+2 sachets de sucre vanillé
+500 g de farine
+8 g de levure boulangère (2 sachets)
+80 g de beurre mou
+1 œuf pour dorer
+Sucre rose pour parsemer`,
+steps:`Au fouet, dans un saladier, battre les œufs, le lait, les sucres et le sel.
+Verser la farine, commencer à mélanger à la main, puis ajouter la levure.
+Pétrir pour bien incorporer toute la farine et la levure, au moins 5 minutes.
+Incorporer le beurre mou coupé en morceaux et pétrir jusqu’à obtenir une pâte souple et homogène. Arrêter dès que le beurre est bien incorporé (la pâte est très collante).
+Laisser lever dans le saladier couvert d’un torchon 30 minutes à l’air ambiant, puis 1 h 30 filmé au frigo. Au bout d’une heure, dégazer la pâte.
+Quand la levée est terminée, rompre la pâte avec le poing pour la dégazer.
+Séparer la pâte en 3 boules, les étaler une par une sur le plan de travail fariné, puis les rouler en bandes.
+Placer les 3 bandes à la verticale, l’une à côté de l’autre. Tresser la moitié basse et coller les bouts du bas.
+Retourner la tresse pour que la partie tressée se retrouve en haut, dans l’autre sens, puis tresser le reste des bandes.
+Laisser la tresse sur du papier sulfurisé 1 h à l’air ambiant.
+Dorer la brioche à l’œuf battu, parsemer de sucre rose et enfourner 30 à 40 minutes.
+Vérifier la cuisson avec une lame de couteau : si elle n’est pas cuite mais brunit sur le dessus, la recouvrir de papier alu et finir la cuisson.`},
+{id:"s-brick",title:"Bricks à la viande",cat:"Entrées",base:15,
+ing:`200 g de viande hachée
+1 grosse pomme de terre
+1 oignon
+Feuilles de brick
+1 c. à café de cumin
+1 c. à café de piment de Cayenne
+Sel, poivre
+1 œuf
+Huile d’olive`,
+steps:`Faire cuire la pomme de terre 30 minutes dans de l’eau bouillante salée.
+Couper l’oignon en petits morceaux et le faire revenir à la poêle avec un filet d’huile d’olive environ 4 minutes : il doit devenir marron.
+Ajouter la viande hachée et les épices, laisser revenir environ 5 minutes.
+Mettre la préparation dans un saladier, ajouter la pomme de terre épluchée et coupée en petits cubes, puis l’œuf. Bien mélanger.
+Couper chaque feuille de brick en 2 (en demi-lune), la replier sur elle-même et déposer la garniture à 3 cm du bas. Pour le pliage en triangle, s’aider d’une vidéo : c’est simple à faire mais difficile à expliquer.
+Poser les bricks formées sur du papier sulfurisé, sur la plaque du four.
+Enfourner à 200 °C pendant 12 minutes, la plaque tout en bas du four.`},
+{id:"s-noel",title:"Petits biscuits de Noël",cat:"Desserts",base:30,
+ing:`250 g de farine
+100 g de beurre ramolli
+125 g de sucre
+50 g d’amande en poudre
+1 œuf
+1 c. à café de levure chimique
+Assaisonnement au choix : cannelle, sucre vanillé, citron`,
+steps:`Mélanger dans un saladier la farine, la levure, le sucre et l’amande en poudre.
+Ajouter le beurre ramolli et l’œuf, travailler à la fourchette puis à la main.
+Couper la boule en 3 et assaisonner chaque part à votre goût.
+Préchauffer le four à 200 °C.
+Étaler les pâtes au rouleau et découper des formes à l’emporte-pièce.
+Les disposer sur une plaque garnie de papier sulfurisé.
+Enfourner 7 à 10 minutes.`},
+{id:"s-madeleines",title:"Madeleines aux pépites de chocolat",cat:"Desserts",base:20,
+ing:`1 sachet de pépites de chocolat
+250 g de farine
+166 g de sucre
+83 g d’huile de tournesol
+83 g de lait
+1 sachet de levure chimique
+1 sachet de sucre vanillé
+2 œufs`,
+steps:`Préchauffer le four à 180 °C.
+Mélanger les œufs avec le sucre et faire blanchir.
+Ajouter le sucre vanillé et la levure, bien mélanger, puis ajouter les 2/3 de la farine.
+Verser le lait et l’huile, incorporer le reste de la farine et remuer jusqu’à obtenir une pâte homogène.
+Ajouter les pépites de chocolat.
+Remplir les moules à madeleines avec une cuillère à soupe.
+Faire cuire 10 minutes au four.`},
+{id:"s-cajun",title:"Poulet et penne cajun",cat:"Plats",base:null,
+ing:`Aiguillettes de poulet
+125 ml de crème semi-épaisse
+1 gros oignon
+1/2 poivron rouge
+1/2 poivron vert
+15 tomates séchées
+4 c. à café de double concentré de tomate
+Penne
+2 c. à soupe de fond de volaille
+1 c. à soupe de piment doux
+1 c. à soupe de mélange cajun
+1 c. à soupe de mélange italien
+1 c. à soupe de poivre moulu
+1 c. à soupe de sel
+1 c. à soupe d’oignon en poudre
+1 c. à soupe d’ail en poudre
+1 c. à soupe de paprika
+Huile d’olive
+Parmesan pour servir`,
+steps:`Découper l’oignon en dés et les poivrons en lamelles, laver et préparer le poulet, mélanger toutes les épices dans un saladier.
+Plonger le poulet dans les épices pour qu’il soit entièrement recouvert, puis le faire cuire dans une poêle avec de l’huile d’olive.
+Ajouter l’oignon en dés et laisser mijoter. Rajouter un fond d’eau et couvrir 5 minutes.
+Faire bouillir l’eau des pâtes avec du sel. Quand elle bout, mettre 2 c. à soupe de fond de volaille dans l’eau, puis les pâtes.
+Retirer le poulet de la poêle et réserver. Avant d’égoutter les pâtes, récupérer 2 louches d’eau de cuisson et les verser dans la poêle des oignons. Égoutter les pâtes.
+Mettre les pâtes dans la poêle des oignons avec les tomates séchées coupées en morceaux, le double concentré de tomate et la crème, puis mélanger.
+Faire revenir les poivrons dans une poêle à part avec un peu d’huile d’olive.
+Ajouter les poivrons aux pâtes.
+Servir les pâtes avec le poulet et du parmesan.`},
+{id:"s-brownie",title:"Brownie au chocolat",cat:"Desserts",base:null,
+ing:`167 g de chocolat noir
+2/3 sachet de sucre vanillé
+100 g de sucre
+40 g de farine
+1 pincée de sel
+100 g de beurre
+2 œufs
+Pépites de chocolat`,
+steps:`Faire fondre le beurre et le chocolat au micro-ondes, en surveillant.
+Battre les œufs avec le sucre jusqu’à ce que le mélange blanchisse.
+Ajouter la farine, le sucre vanillé, le sel, le chocolat fondu et les pépites.
+Verser le tout dans un moule beurré et fariné, et enfourner à 180 °C pendant 15 minutes.`},
+{id:"s-cremebrulee",title:"Crème brûlée",cat:"Desserts",base:8,
+ing:`50 cl de crème fraîche liquide
+100 g de sucre
+1 c. à soupe d’extrait de vanille
+6 jaunes d’œufs`,
+steps:`Mélanger au fouet les jaunes d’œufs, le sucre et la vanille.
+Ajouter la crème et mélanger.
+Préchauffer le four à 160 °C.
+Verser la crème dans 8 ramequins à crème brûlée.
+Faire cuire au four au bain-marie pendant 30 minutes : mettre un fond d’eau dans la plaque du four, à mi-hauteur des ramequins.`},
+{id:"s-crumble",title:"Crumble aux pommes",cat:"Desserts",base:null,
+ing:`6 pommes environ
+150 g de farine
+125 g de sucre semoule
+1 c. à café de cannelle en poudre
+75 g de beurre + une noisette pour beurrer le plat
+Un peu de sucre pour la compote`,
+steps:`Préchauffer le four à 190 °C.
+Éplucher, épépiner et couper les pommes en gros morceaux. Les faire réduire à feu fort 2 minutes avec un peu d’eau, mélanger avec un peu de sucre (au pif), puis laisser à feu doux environ 8 minutes.
+Écraser les derniers gros morceaux de pommes à la fourchette, beurrer le plat et y mettre la compote.
+Travailler le beurre mou du bout des doigts, y incorporer le sucre puis la farine.
+Étaler sur les pommes.
+Enfourner jusqu’à ce que le dessus soit bien doré (30 à 40 minutes environ).`},
+{id:"s-cakepommes",title:"Cake aux pommes",cat:"Desserts",base:null,
+ing:`2 pommes
+200 g de farine
+150 g de beurre
+3 œufs
+150 g de sucre
+1 sachet de sucre vanillé
+1/2 sachet de levure chimique`,
+steps:`Peler les pommes et les couper en morceaux.
+Battre le sucre, le sucre vanillé et les œufs jusqu’à ce que le mélange mousse.
+Faire fondre le beurre au micro-ondes et l’ajouter au mélange.
+Ajouter progressivement la farine et la levure.
+Mettre les morceaux de pommes dans la pâte et mélanger pour les incorporer.
+Beurrer et fariner un moule à cake, verser le mélange et enfourner à 180 °C pendant au moins 50 minutes (piquer avec la lame d’un couteau pour vérifier la cuisson).`},
+{id:"s-cesar",title:"Salade et sauce César",cat:"Plats",base:null,
+ing:`5 c. à soupe de mayonnaise (sauce)
+1 c. à soupe de lait (sauce)
+1 c. à soupe de jus de citron (sauce)
+1 c. à soupe de parmesan (sauce)
+1 c. à café de moutarde (sauce)
+1 gousse d’ail (sauce)
+Sel, poivre (sauce)
+Salade iceberg
+Blancs de poulet
+Farine
+1 œuf
+Chapelure japonaise (panko)
+Huile de tournesol pour la friture
+2 tranches de pain de mie
+Huile d’olive, herbes de Provence, oignon en poudre`,
+steps:`Sauce : hacher l’ail, mélanger énergiquement tous les ingrédients de la sauce, puis la mettre au frigo.
+Laver et préparer le poulet.
+Faire chauffer de l’huile de tournesol dans une poêle à hauts bords pour faire frire le poulet.
+Passer les blancs dans la farine, puis dans l’œuf battu, puis dans la chapelure.
+Faire cuire jusqu’à ce qu’ils soient bien dorés.
+À côté, dans une poêle, faire dorer 2 tranches de pain de mie, les asperger d’huile d’olive, d’herbes de Provence et d’oignon en poudre.
+Une fois le pain de mie bien doré, couper les tranches en croûtons.
+Servir la salade avec la sauce César, les croûtons et les blancs de poulet coupés en lamelles.`},
+{id:"s-beignetsfleurs",title:"Beignets de fleurs de courgette",cat:"Entrées",base:null,
+ing:`80 g de farine
+15 cl de lait
+1 pincée de sel
+1 c. à soupe d’huile d’olive
+1 œuf
+12 fleurs de courgette environ
+Huile d’olive pour la cuisson`,
+steps:`Séparer le blanc du jaune.
+Monter le blanc en neige.
+Mélanger la farine, le sel, l’huile d’olive, le lait et le jaune d’œuf, puis ajouter le blanc monté délicatement.
+Tremper les fleurs dans la pâte à beignet et les laisser s’égoutter un peu pour éviter le surplus de pâte.
+Les faire cuire dans une poêle recouverte d’huile d’olive bien chaude.
+Une fois bien dorés, laisser égoutter sur du Sopalin, parsemer de sel… et voilà !`},
+{id:"s-sandwichthon",title:"Sandwich au thon à l’américaine",cat:"Plats",base:null,
+ing:`3 œufs durs
+1 à 2 grosses boîtes de thon
+1 oignon rouge
+Persil
+Basilic
+Tomate
+Mayonnaise
+Sel, poivre
+Pétales de piment séchés
+Origan en poudre
+Ail en poudre
+Jus de citron
+Cheddar en tranches
+Pain (grandes tranches)
+Huile d’olive`,
+steps:`Couper finement l’oignon rouge, le basilic et le persil, les mélanger dans un saladier avec le thon émietté.
+Rajouter la mayonnaise, les épices, les œufs coupés en petits bouts et le jus de citron.
+Faire dorer les tranches de pain à la poêle avec un peu d’huile d’olive, poser les tranches de cheddar (2 par tranche) et recouvrir d’un couvercle pour laisser fondre le fromage.
+Hors de la poêle, ajouter sur une face du sandwich la garniture de thon puis 1 ou 2 tranches de tomate, et refermer avec l’autre tranche de pain au fromage.`},
+{id:"s-boeuf",title:"Bœuf effiloché",cat:"Plats",base:null,
+ing:`500 g de paleron
+250 g de sauce tomate environ
+50 cl d’eau
+Feuilles de laurier
+Huile pour la poêle
+Marinade : coriandre
+1/2 tomate (marinade)
+1/2 poivron rouge (marinade)
+3 gousses d’ail (marinade)
+1 piment (marinade)
+2 c. à soupe de vinaigre balsamique (marinade)
+2 c. à soupe de sauce soja sucrée (marinade)
+1 c. à café de sel (marinade)
+1 c. à café de poivre (marinade)
+1 c. à café de cumin (marinade)
+1 c. à café de paprika (marinade)`,
+steps:`Enlever le plus gros du gras du paleron et le couper en gros cubes.
+Mixer tous les ingrédients de la marinade ensemble.
+Faire revenir le paleron dans une poêle huilée pour le faire dorer un peu.
+Changer de poêle : mettre la viande saisie dans un wok ou un faitout, ajouter la marinade et laisser cuire 5 minutes. Ajouter la sauce tomate, l’eau et les feuilles de laurier.
+Laisser cuire pendant 2 h.
+Prendre la viande : elle s’effiloche en l’écrasant. Remettre la viande effilochée dans la sauce et mélanger un peu… et voilà !`},
+{id:"s-coulants",title:"Coulants au chocolat",cat:"Desserts",base:null,
+ing:`200 g de chocolat noir
+70 g de beurre
+4 œufs
+70 g de sucre
+50 g de farine
+Pâte à tartiner (facultatif)`,
+steps:`Faire fondre le chocolat et le beurre au micro-ondes (surveiller et mélanger de temps en temps).
+Fouetter les œufs et le sucre jusqu’à ce que le mélange blanchisse et mousse, incorporer le chocolat tiédi et bien mélanger.
+Ajouter la farine à la spatule (très important).
+Répartir la pâte dans des moules beurrés et farinés. Si on veut, mettre une cuillère à café de pâte à tartiner au milieu de chaque ramequin pour un cœur maxi coulant.
+Enfourner à 220 °C pendant 8 à 10 minutes.`}
+
+
+];
+function seed(){let done=[];try{done=JSON.parse(localStorage.getItem("recettes_seed")||"[]")}catch{}
+SEED.forEach(r=>{if(!done.includes(r.id)){if(!recipes.some(x=>x.id===r.id))recipes.push(r);done.push(r.id)}});
+try{localStorage.setItem("recettes_seed",JSON.stringify(done))}catch{}
+recipes.forEach((r,i)=>{if(r.id==="s-cajun"&&!r.ing.includes("poivron")){const n=SEED.find(x=>x.id==="s-cajun");recipes[i]=r={...r,ing:n.ing,steps:n.steps}}if((r.id==="s-naan"&&r.base==4)||(r.id==="s-pizza1"&&r.base==2))r.base=null});persistLocal()}
+/* ================= TRANSITIONS (moteur) ================= */
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
+let fx={},lockUntil=0;const scrollMem={};
+const GHOST={fwd:"g-fwd",back:"g-back",home:"g-back",soft:"g-soft",open:"g-open"};
+// copie figée de la page qui part : elle s'anime par-dessus pendant que la nouvelle est déjà en place dessous
+function ghostify(old,dir){
+ const r=old.getBoundingClientRect(),g=old.cloneNode(true);
+ g.querySelectorAll("button[id],input[id],textarea[id],select[id]").forEach(e=>e.removeAttribute("id"));
+ g.className=g.className.replace(/\benter-\w+\b/g,"").trim();
+ g.querySelectorAll(".rise,.pop").forEach(e=>e.classList.remove("rise","pop","fast"));
+ g.classList.add("ghost",GHOST[dir]||"g-soft");g.setAttribute("aria-hidden","true");g.inert=true;
+ Object.assign(g.style,{top:r.top+"px",left:r.left+"px",width:r.width+"px",height:Math.max(40,Math.min(r.height,innerHeight-r.top))+"px"});
+ document.body.append(g);
+ g.addEventListener("animationend",e=>{if(e.target===g)g.remove()});setTimeout(()=>g.remove(),1600);
+ const fab=$.querySelector(".fab");
+ if(fab){const f=fab.cloneNode(true);f.removeAttribute("id");f.classList.remove("pop");f.classList.add("ghostfab");f.inert=true;document.body.append(f);setTimeout(()=>f.remove(),450)}
+}
+// dir : fwd (on avance dans le livre) · back (on revient, la page se repose) · soft (fondu doux) · home (le livre se referme)
+function go(fn,dir="fwd"){
+ const t=Date.now();if(t<lockUntil)return;
+ const old=$.querySelector(".page,.hero");
+ if(REDUCED.matches||!old){fn();return}
+ lockUntil=t+560;scrollMem[view]=scrollY;
+ ghostify(old,dir);fx={page:dir};fn();
+ scrollTo(0,dir==="back"||dir==="home"?(scrollMem[view]||0):0);
+}
+function openBook(){
+ const w=document.getElementById("bw");if(!w||w.classList.contains("opening")||Date.now()<lockUntil)return;
+ if(REDUCED.matches){view="book";render();scrollTo(0,0);return}
+ lockUntil=Date.now()+2000;
+ w.classList.add("opening");w.parentNode.classList.add("leaving");
+ setTimeout(()=>{
+  const h=$.querySelector(".hero");lockUntil=Date.now()+700;
+  if(h)ghostify(h,"open");
+  fx={page:"open"};view="book";render();scrollTo(0,0);
+ },810);
+}
+function applyFx(){
+ const f=fx;fx={};if(REDUCED.matches)return;
+ const pg=$.querySelector(".page"),hero=$.querySelector(".hero");
+ if(f.page&&pg){
+  pg.classList.add("enter-"+f.page);
+  [...pg.children].forEach((el,i)=>{el.style.setProperty("--i",Math.min(i,12));el.classList.add("rise")});
+  $.querySelector(".fab")?.classList.add("pop");
+ }else if(f.stag&&pg){
+  pg.querySelectorAll(".card").forEach((el,i)=>{el.style.setProperty("--i",Math.min(i,14));el.classList.add("rise","fast")});
+ }
+ if(f.page&&hero){hero.classList.add("enter-"+f.page);[...hero.children].forEach((el,i)=>el.style.setProperty("--i",i))}
+}
+function render(){draw();$.querySelectorAll(".tm").forEach(b=>b.onclick=e=>{e.stopPropagation();startTimer(+b.dataset.m,cur?.title||"")});applyFx()}
+recipes=local();seed();fx={page:"intro"};render();
+(window.claude?window.claude.use("db"):Promise.resolve(null)).then(db=>{if(!db)return;DB=db;
+ db.collection("recettes").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;recipes=s.docs.map(d=>({...d.data()}));if(cur)cur=recipes.find(r=>r.id===cur.id)||cur;if(view==="home"||view==="book"||view==="edit"||view==="cook"||document.activeElement?.matches?.("input,textarea"))return;render()});
+ db.doc("partage/courses").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.exists)return;courses=s.exists?[...(s.data().ids||[])]:[];LSs("courses",courses);if(view==="courses"||view==="list"||view==="detail")render()})}).catch(()=>{});
+
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const c=document.createElement("canvas");c.className="sparkles";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
+const x=c.getContext("2d");let W,H,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener("resize",size);
+const mk=(init)=>({x:Math.random()*W,y:init?Math.random()*H*.7:-10,r:1.5+Math.random()*3,v:.25+Math.random()*.6,d:(Math.random()-.5)*.3,t:Math.random()*6,rot:Math.random()*6});
+const P=Array.from({length:38},()=>mk(true));
+function star(px,py,r,rot){x.save();x.translate(px,py);x.rotate(rot);x.beginPath();for(let i=0;i<4;i++){x.rotate(Math.PI/2);x.moveTo(0,0);x.quadraticCurveTo(r*.18,-r*.18,0,-r*2.2);x.quadraticCurveTo(-r*.18,-r*.18,0,0)}x.fill();x.restore()}
+function loop(){x.clearRect(0,0,W,H);
+ for(const p of P){p.y+=p.v;p.x+=p.d+Math.sin(p.t)*.2;p.t+=.03;p.rot+=.01;
+  const a=Math.max(0,1-p.y/(H*.75));if(a<=0){Object.assign(p,mk(false));continue}
+  const tw=.6+.4*Math.sin(p.t*3);x.globalAlpha=a*tw;x.fillStyle=p.r>3?"#f6dc8e":"#e8c77a";x.shadowColor="#f6dc8e";x.shadowBlur=6;star(p.x,p.y,p.r,p.rot)}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop)})();
+</script></body></html>
